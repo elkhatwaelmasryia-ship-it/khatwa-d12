@@ -99,7 +99,7 @@
 /* ---------- course page ---------- */
 .course-hero{position:relative;border-radius:0 0 28px 28px;margin:-14px -16px 0;overflow:hidden}
 .course-hero .cover{aspect-ratio:16/11}
-.course-hero .cover-ic{top:14px;bottom:auto;opacity:.5}
+.course-hero .cover-ic{display:none}
 .course-hero .ch-body{position:absolute;inset-inline:0;bottom:0;padding:16px 16px 15px;background:linear-gradient(to top,rgba(10,5,24,.92),rgba(10,5,24,.45) 60%,transparent)}
 .course-hero .ch-t{color:#fff;font-size:20px;font-weight:800;letter-spacing:-.5px;line-height:1.28}
 .course-hero .ch-s{color:rgba(255,255,255,.8);font-size:12px;margin-top:4px}

@@ -208,7 +208,7 @@ VIEWS.course = (r)=>{
     +   '<div class="btn-row mt14">'
     +     '<button class="btn btn-pri grow" data-'+(enrolled?'go="#/lesson/1-2?c='+c.id+'"':'act="enroll" data-id="'+c.id+'"')+'>'
     +       (enrolled? ic('play',17)+esc(t('course.continue')) : esc(t('course.enroll'))+' · '+esc(price(c.price)))+'</button>'
-    +     '<button class="icon-btn" style="width:48px;height:48px;border-radius:16px" data-act="save-course" data-id="'+c.id+'" aria-label="'+esc(t('saved'))+'">'+ic('bookmark',19)+'</button>'
+    +     '<button class="icon-btn" style="width:48px;height:48px;border-radius:16px'+(isSaved(c.id)?';color:var(--a1);border-color:color-mix(in srgb,var(--a1) 45%,transparent);background:color-mix(in srgb,var(--a1) 10%,var(--glass))':'')+'" data-act="save-course" data-id="'+c.id+'" aria-pressed="'+(isSaved(c.id)?'true':'false')+'" aria-label="'+esc(t('saved'))+'">'+ic('bookmark',19)+'</button>'
     +   '</div>'
     + '</div>'
 
