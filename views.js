@@ -287,14 +287,15 @@ VIEWS.lesson = (r)=>{
   const tab = S.lessonTab || 'next';
   S.lessonKey = key;
 
-  const head = '<div class="lesson-h"><div class="grow">'
+  const headFor = (withBtn)=> '<div class="lesson-h"><div class="grow">'
     + '<div class="xs dim">'+esc(tx(ch.t))+' · '+esc(t('lessons'))+' '+esc(ci+1)+'.'+esc(li+1)+'</div>'
     + '<div class="h2" style="font-size:17px;margin-top:2px">'+esc(tx(l.t))+'</div>'
     + '<div class="xs dim mt6">'+ic('clock',12)+' '+esc(l.d)+' '+esc(t('min'))+' · '+esc(tx(c.t))+'</div>'
-    + '</div><button class="btn btn-sm '+(done?'btn-ok':'btn-ghost')+'" data-act="complete-lesson" data-id="'+key+'">'+ic('check',14)+esc(done?t('lesson.completed'):t('lesson.complete'))+'</button></div>';
+    + '</div>'+(withBtn? '<button class="btn btn-sm '+(done?'btn-ok':'btn-ghost')+'" data-act="complete-lesson" data-id="'+key+'">'+ic('check',14)+esc(done?t('lesson.completed'):t('lesson.complete'))+'</button>' : '')+'</div>';
+  const head = headFor(true);
 
   if(locked){
-    return '<div class="stagger">'+coverHTML(c)+head
+    return '<div class="stagger">'+coverHTML(c)+headFor(false)
       + '<div class="card pad mt14 center"><div class="li-ic" style="margin:0 auto;width:48px;height:48px;border-radius:16px">'+ic('lock',22)+'</div>'
       + '<div class="h2 mt10">'+esc(t('lesson.locked'))+'</div><p class="sm mut mt6">'+esc(t('lesson.lockedSub'))+'</p>'
       + '<button class="btn btn-pri btn-block mt14" data-act="enroll" data-id="'+c.id+'">'+esc(t('course.enroll'))+' · '+esc(price(c.price))+'</button>'
